@@ -34,7 +34,8 @@ std::string mapJobState(uint32_t winStatus) {
         return "canceled";  
     }
     
-    if (winStatus & JOB_STATUS_PRINTED) {
+    // COMPLETE means sent to the printer, not necessarily physically printed.
+    if (winStatus & (JOB_STATUS_PRINTED | JOB_STATUS_COMPLETE)) {
         return "completed";
     }
     
